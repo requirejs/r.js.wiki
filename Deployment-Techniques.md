@@ -75,6 +75,7 @@ grunt.registerTask(
         requirejs.optimize(buildConfigMain, function( output ) {
             log.writeln( output );
             log.ok("Main build complete.");
+            done();
         }, function( err ) {
             fatal( "Main build failure: " + err );
         });

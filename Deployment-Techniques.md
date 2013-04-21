@@ -1,8 +1,10 @@
 __r.js__ is an optimization tool that builds javascript and css before deployment. As such, it is deployment-agnostic. There are several tools and techniques that can help make deployment easier once optimization and packaging are complete. Some of these techniques are illustrated here to provide some useful suggestions.
 
-Firstly, there are a couple problems that need to be solved.
+## Live web server deployments
 
-  1. Built assets should not be committed to git
+This scenario is when r.js is used with a live server where the following constraints are in place:
+
+  1. Built assets not committed to git
 
     There are several reasons for this, the most significant being _maintenance_. Remembering to build before committing to git can be a pain. For instance, you might change some css that looks right in development. It's been tested and it's ready for testing on a server running in production mode. But then, after pushing to your server, you realize the built assets weren't updated. You end up with superfluous commits that contain messages like "Update built files". A git repo that ignores built files forces servers to build the files themselves, which ensures your static assets are always up-to-date in production. It also makes your repo easier to navigate, as you won't ever need to see diffs of minified javascript.
 
